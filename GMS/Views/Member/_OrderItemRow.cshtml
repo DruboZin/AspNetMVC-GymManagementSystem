@@ -1,0 +1,17 @@
+﻿@model GMS.Models.MembershipPlan
+<div class="row mb-2 align-items-center">
+    <div class="col-6">
+        @Html.DropDownListFor(
+            x => x.MembershipPlanId,
+            ViewBag.Items as IEnumerable<SelectListItem>,
+            "Select Plan",
+            htmlAttributes: new { @class = "form-select mb-1" }
+        )
+    </div>
+  
+    <div class="col-3 text-end">
+        <a href="#" id="removeRowBtn" class="btn btn-sm btn-danger">
+            <i class="fa fa-trash"></i> Remove
+        </a>
+    </div>
+</div>

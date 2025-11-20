@@ -1,0 +1,45 @@
+﻿@model IEnumerable<GMS.Models.MembershipPlan>
+
+@{
+    ViewBag.Title = "Index";
+}
+
+<h2>Index</h2>
+
+<p>
+    @Html.ActionLink("Create New", "Create")
+</p>
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.PlanName)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Price)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.DurationMonths)
+        </th>
+        <th></th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.PlanName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Price)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.DurationMonths)
+        </td>
+        <td>
+            @Html.ActionLink("Edit", "Edit", new { id=item.MembershipPlanId },new { @class = "btn btn-sm btn-success" }) |
+            @Html.ActionLink("Details", "Details", new { id=item.MembershipPlanId }, new { @class = "btn btn-sm btn-info" }) |
+            @Html.ActionLink("Delete", "Delete", new { id=item.MembershipPlanId },new { @class = "btn btn-sm btn-danger", onclick = "return confirm('Are you sure you want to delete this data?');" })
+        </td>
+    </tr>
+}
+
+</table>

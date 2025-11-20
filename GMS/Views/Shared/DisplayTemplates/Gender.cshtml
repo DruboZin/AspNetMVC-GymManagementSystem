@@ -1,0 +1,13 @@
+﻿@model string
+
+@{
+    var genderMap = new Dictionary<string, string> {
+        { "M", "Male" },
+        { "F", "Female" },
+        { "O", "Other" }
+    };
+
+    string text = genderMap.ContainsKey(Model) ? genderMap[Model] : Model;
+}
+
+@text

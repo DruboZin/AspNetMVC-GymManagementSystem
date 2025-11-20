@@ -1,0 +1,119 @@
+﻿@model PagedList.IPagedList<GMS.Models.Member>
+@using PagedList.Mvc;
+@using PagedList;
+
+@{
+    ViewBag.Title = "Member List";
+}
+
+<h2 class="mb-4">Member List</h2>
+
+<div class="mb-3 d-flex justify-content-between align-items-center">
+    <div>
+        @Html.ActionLink("Create New", "Create", null, new { @class = "btn btn-primary" })
+    </div>
+
+    @using (Html.BeginForm("Index", "Member", FormMethod.Get, new { @class = "form-inline" }))
+    {
+        <div class="input-group">
+            <input type="text" name="searchString" class="form-control" placeholder="Search by name..." value="@Request.QueryString["searchString"]" />
+            <div class="input-group-append">
+                <button type="submit" class="btn btn-outline-primary">Search</button>
+            </div>
+        </div>
+    }
+</div>
+
+<table class="table table-striped table-bordered">
+    <thead class="thead-dark">
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.First().GymBranch.BranchName)</th>
+            <th>@Html.DisplayNameFor(model => model.First().FullName)</th>
+            <th>@Html.DisplayNameFor(model => model.First().DateOfBirth)</th>
+            <th>@Html.DisplayNameFor(model => model.First().Gender)</th>
+            <th>@Html.DisplayNameFor(model => model.First().Phone)</th>
+            <th>@Html.DisplayNameFor(model => model.First().Email)</th>
+            <th>@Html.DisplayNameFor(model => model.First().Address)</th>
+            <th>Image</th>
+            <th>@Html.DisplayNameFor(model => model.First().EmergencyContactName)</th>
+            <th>@Html.DisplayNameFor(model => model.First().EmergencyContactPhone)</th>
+            <th>@Html.DisplayNameFor(model => model.First().JoinDate)</th>
+            <th>@Html.DisplayNameFor(model => model.First().MembershipExpiryDate)</th>
+            <th>@Html.DisplayNameFor(model => model.First().IsActive)</th>
+            <th>@Html.DisplayNameFor(model => model.First().BloodGroup)</th>
+            <th>Memberships</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@Html.DisplayFor(modelItem => item.GymBranch.BranchName)</td>
+                <td>@Html.DisplayFor(modelItem => item.FullName)</td>
+                <td>@item.DateOfBirth.ToShortDateString()</td>
+                <td>@Html.DisplayFor(modelItem => item.Gender)</td>
+                <td>@Html.DisplayFor(modelItem => item.Phone)</td>
+                <td>@Html.DisplayFor(modelItem => item.Email)</td>
+                <td>@Html.DisplayFor(modelItem => item.Address)</td>
+                <td>
+                    @if (!string.IsNullOrEmpty(item.ImagePath))
+                    {
+                        <img src="@Url.Content(item.ImagePath)" alt="Member Image" class="img-thumbnail" style="height:50px; width:50px; object-fit:cover;" />
+                    }
+                    else
+                    {
+                        <span>No Image</span>
+                    }
+                </td>
+                <td>@Html.DisplayFor(modelItem => item.EmergencyContactName)</td>
+                <td>@Html.DisplayFor(modelItem => item.EmergencyContactPhone)</td>
+                <td>@item.JoinDate.ToShortDateString()</td>
+                <td>@item.MembershipExpiryDate.ToShortDateString()</td>
+                <td>@(item.IsActive ? "Active" : "Inactive")</td>
+                <td>@Html.DisplayFor(modelItem => item.BloodGroup)</td>
+                <td>
+                    @if (item.MemberPlans != null && item.MemberPlans.Any())
+                    {
+                        <ul class="pl-3 mb-0">
+                            @foreach (var plan in item.MemberPlans)
+                            {
+                                <li>@plan.MembershipPlan.PlanName - $@plan.MembershipPlan.Price</li>
+                            }
+                        </ul>
+                    }
+                    else
+                    {
+                        <span>No Plans</span>
+                    }
+                </td>
+                <td>
+                    @Html.ActionLink("Edit", "Edit", new { id = item.MemberId }, new { @class = "btn btn-sm btn-success" }) |
+                    @Html.ActionLink("Details", "Details", new { id = item.MemberId }, new { @class = "btn btn-sm btn-info" }) |
+                    @Html.ActionLink("Delete", "Delete", new { id = item.MemberId }, new { @class = "btn btn-sm btn-danger", onclick = "return confirm('Are you sure you want to delete this data?');" })
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+
+<div class="text-center mt-4">
+    @Html.PagedListPager(Model, page => Url.Action("Index", new
+    {
+        page,
+        searchString = Request.QueryString["searchString"]
+    }),
+    new PagedListRenderOptions
+    {
+        DisplayLinkToFirstPage = PagedListDisplayMode.Always,
+        DisplayLinkToLastPage = PagedListDisplayMode.Always,
+        DisplayLinkToPreviousPage = PagedListDisplayMode.Always,
+        DisplayLinkToNextPage = PagedListDisplayMode.Always,
+        MaximumPageNumbersToDisplay = 2,
+        UlElementClasses = new[] { "pagination", "justify-content-center" },
+        LiElementClasses = new[] { "page-item" },
+       
+    })
+</div>

@@ -1,0 +1,80 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - Gyms Admissions</title>
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark bg-dark">
+        <div class="container">
+            @Html.ActionLink("Gyms Admissions", "Index", "Home", null, new { @class = "navbar-brand" })
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+                    aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        @Html.ActionLink("🏠 Home", "Index", "Home", null, new { @class = "btn btn-outline-primary nav-link" })
+                    </li>
+                    <li class="nav-item">
+                        @Html.ActionLink("🐮 Gym", "Create", "GymBranches", null, new { @class = "btn btn-outline-primary nav-link" })
+                    </li>
+                    <li class="nav-item">
+                        @Html.ActionLink("📝 Member Ship Plans", "Create", "MembershipPlans", null, new { @class = "btn btn-outline-primary nav-link" })
+                    </li>
+                    <li class="nav-item">
+                        @Html.ActionLink("👤 Member", "Create", "Member", null, new { @class = "btn btn-outline-primary nav-link" })
+                    </li>
+                </ul>
+
+                
+                <ul class="navbar-nav ms-auto">
+                    @Html.Partial("_LoginPartial")
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+
+    <div class="container-fluid body-content mt-4 text-left">
+        @RenderBody()
+        <hr />
+        <footer>
+            <p>&copy; @DateTime.Now.Year - Gyms Admissions</p>
+        </footer>
+    </div>
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+    @RenderSection("scripts", required: false)
+
+    <script type="text/javascript">
+
+        $("#addRowBtn").click(function (e) {
+            e.preventDefault();
+            var spotContainer = $("#container");
+            $.ajax({
+                url: "/Member/AddOrderItemRow",
+                type: "GET",
+                success: function (data) {
+                    spotContainer.append(data);
+                }
+            });
+        });
+
+
+        $(document).on("click", "#removeRowBtn", function (e) {
+            e.preventDefault();
+            $(this).closest(".row").remove();
+        });
+    </script>
+</body>
+</html>

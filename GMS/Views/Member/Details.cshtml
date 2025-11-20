@@ -1,0 +1,149 @@
+﻿@model GMS.Models.View.MemberViewModel
+
+@{
+    ViewBag.Title = "Member Details";
+}
+
+<h2>Member Details</h2>
+
+<div class="form-horizontal">
+    <h4>Personal Info</h4>
+    <hr />
+    <div class="form-group">
+        @Html.LabelFor(m => m.FullName, htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="col-md-10">
+            <p class="form-control-static">@Model.FullName</p>
+        </div>
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.DateOfBirth, htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="col-md-10">
+            <p class="form-control-static">@Model.DateOfBirth.ToString("yyyy-MM-dd")</p>
+        </div>
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.Gender, htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="col-md-10">
+            <p class="form-control-static">
+                @(Model.Gender == "M" ? "Male" : Model.Gender == "F" ? "Female" : "Other")
+            </p>
+        </div>
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.Phone, htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="col-md-10">
+            <p class="form-control-static">@Model.Phone</p>
+        </div>
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.Email, htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="col-md-10">
+            <p class="form-control-static">@Model.Email</p>
+        </div>
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.Address, htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="col-md-10">
+            <p class="form-control-static">@Model.Address</p>
+        </div>
+    </div>
+
+    <div class="form-group">
+        @Html.Label("Profile Image", htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="col-md-10">
+            @if (!string.IsNullOrEmpty(Model.ImagePath))
+            {
+                <img src="@Url.Content(Model.ImagePath)" class="img-thumbnail" style="max-height:200px;" />
+            }
+            else
+            {
+                <p class="form-control-static">No image uploaded.</p>
+            }
+        </div>
+    </div>
+
+    <h4>Emergency Contact</h4>
+    <hr />
+    <div class="form-group">
+        @Html.LabelFor(m => m.EmergencyContactName, htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="col-md-10">
+            <p class="form-control-static">@Model.EmergencyContactName</p>
+        </div>
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.EmergencyContactPhone, htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="col-md-10">
+            <p class="form-control-static">@Model.EmergencyContactPhone</p>
+        </div>
+    </div>
+
+    <h4>Membership Info</h4>
+    <hr />
+    <div class="form-group">
+        @Html.LabelFor(m => m.JoinDate, htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="col-md-10">
+            <p class="form-control-static">@Model.JoinDate.ToString("yyyy-MM-dd")</p>
+        </div>
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.MembershipExpiryDate, htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="col-md-10">
+            <p class="form-control-static">@Model.MembershipExpiryDate.ToString("yyyy-MM-dd")</p>
+        </div>
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.GymBranchId, htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="col-md-10">
+            <p class="form-control-static">
+                @(Model.GymBranches.FirstOrDefault(x => x.Value == Model.GymBranchId.ToString())?.Text ?? "Unknown")
+            </p>
+        </div>
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.BloodGroup, htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="col-md-10">
+            <p class="form-control-static">@Model.BloodGroup</p>
+        </div>
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.SelectedMembershipPlanIds, htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="col-md-10">
+            @if (Model.MembershipPlans != null && Model.SelectedMembershipPlanIds.Any())
+            {
+                <ul class="list-group">
+                    @foreach (var planId in Model.SelectedMembershipPlanIds)
+                    {
+                        var plan = Model.MembershipPlans.FirstOrDefault(p => p.Value == planId.ToString());
+                        if (plan != null)
+                        {
+                            <li class="list-group-item">@plan.Text</li>
+                        }
+                    }
+                </ul>
+            }
+            else
+            {
+                <p class="form-control-static">No membership plans selected.</p>
+            }
+        </div>
+    </div>
+
+    <div class="form-group">
+        <div class="col-md-offset-2 col-md-10">
+            @Html.ActionLink("Edit", "Edit", new { id = Model.MemberId }, new { @class = "btn btn-warning" })
+            @Html.ActionLink("Back to List", "Index", null, new { @class = "btn btn-secondary" })
+        </div>
+    </div>
+</div>
+
+
